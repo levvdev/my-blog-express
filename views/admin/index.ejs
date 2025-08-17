@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/output.css" />
+  </head>
+  <body class="bg-gray-100 font-sans min-h-screen flex flex-col pt-20">
+    <main class="flex-grow py-8">
+      <div class="container mx-auto p-4 max-w-4xl">
+        <h1 class="text-3xl font-bold text-gray-900 mb-6">Admin Dashboard</h1>
+        <div class="flex justify-between items-center mb-6">
+          <a href="/" class="text-blue-500 hover:underline">← Beranda Publik</a>
+          <a
+            href="/admin/new"
+            class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg shadow transition duration-300"
+            >Buat Postingan Baru</a
+          >
+        </div>
+
+        <% if (posts.length > 0) { %>
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+          <h2 class="text-xl font-semibold mb-4 text-gray-800">
+            Daftar Postingan
+          </h2>
+          <div class="space-y-4">
+            <% posts.forEach(post => { %>
+            <div
+              class="flex justify-between items-center p-4 border border-gray-200 rounded-lg bg-gray-50 hover:bg-gray-100 transition duration-300"
+            >
+              <div>
+                <span class="font-semibold text-lg"><%= post.title %></span>
+                <p class="text-sm text-gray-500">
+                  Dibuat pada <%= post.createdAt.toLocaleDateString() %>
+                </p>
+              </div>
+              <div class="flex items-center space-x-2">
+                <a
+                  href="/admin/edit/<%= post._id %>"
+                  class="text-green-600 hover:text-green-800 transition duration-300"
+                  >Edit</a
+                >
+                <a
+                  href="/posts/<%= post._id %>?source=admin"
+                  class="text-blue-600 hover:text-blue-800 transition duration-300"
+                  >Lihat</a
+                >
+                <form
+                  action="/api/posts/<%= post._id %>?_method=DELETE"
+                  method="POST"
+                  onsubmit="return confirm('Apakah Anda yakin ingin menghapus postingan ini?');"
+                >
+                  <button
+                    type="submit"
+                    class="text-red-600 hover:text-red-800 transition duration-300"
+                  >
+                    Hapus
+                  </button>
+                </form>
+              </div>
+            </div>
+            <% }); %>
+          </div>
+        </div>
+        <% } else { %>
+        <p class="text-center text-gray-600 mt-8">
+          Belum ada postingan. Silakan buat postingan pertama Anda!
+        </p>
+        <% } %>
+      </div>
+    </main>
+  </body>
+</html>
